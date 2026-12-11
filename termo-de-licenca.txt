@@ -1,5 +1,5 @@
 ######################################################################################
-#    - Projeto: Fundamentos de UPBGE v.0.2.5                                         #
+#    - Projeto: Game de Caminhão de Ziga Multimedia no Youtube                       #
 #    - Game Truck Trigger - Gatilho sobre Rodas                                      #
 #    - Desenvolvido inicialmente por Josiel Soares                                   #
 #    - Website Pessoal do Josiel: http://zigamultimedia.tech                         #
