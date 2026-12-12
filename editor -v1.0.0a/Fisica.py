@@ -98,35 +98,47 @@ class Truck():
 		obj['loc_truck'].localPosition.x = obj['fisica_truck'].localPosition.x
 		obj['loc_truck'].localPosition.y = obj['fisica_truck'].localPosition.y
 		obj['loc_truck'].localPosition.z = obj['fisica_truck'].localPosition.z + 0.25
+
+		
+		ds_efd = ((obj['loc_direcao'].localPosition.z -  obj['RFD'].localPosition.z)**2)**0.5
+		ds_efe = ((obj['loc_direcao'].localPosition.z -  obj['RFE'].localPosition.z)**2)**0.5
+
+		ds_etd = ((obj['loc_eixo1'].localPosition.z -  obj['RTD'].localPosition.z)**2)**0.5
+		ds_ete = ((obj['loc_eixo1'].localPosition.z -  obj['RTE'].localPosition.z)**2)**0.5
+
+		ds_ekd = ((obj['loc_eixo2'].localPosition.z -  obj['RTD2'].localPosition.z)**2)**0.5
+		ds_eke = ((obj['loc_eixo2'].localPosition.z -  obj['RTE2'].localPosition.z)**2)**0.5
+
+		
 		
 		if cont.sensors['col_gd_rtd'].positive:
 			obj['RTD'].applyMovement([0,0, -0.01], True)
-		elif obj['RTD'].getDistanceTo(obj['chassi']) < 1.05:
+		elif ds_etd < 1.5:
 			obj['RTD'].applyMovement([0,0,0.01], True)  
 		
 		if cont.sensors['col_gd_rte'].positive:
 			obj['RTE'].applyMovement([0,0, -0.01], True)
-		elif obj['RTE'].getDistanceTo(obj['chassi']) <= 1.05:
+		elif ds_ete <= 1.5:
 			obj['RTE'].applyMovement([0,0,0.01], True)  
 					
 		if cont.sensors['col_gd_rtd2'].positive:
 			obj['RTD2'].applyMovement([0,0, -0.01], True)
-		elif obj['RTD2'].getDistanceTo(obj['chassi']) <= 1.55:
+		elif ds_ekd <= 1.5:
 			obj['RTD2'].applyMovement([0,0,0.01], True)  			
 		
 		if cont.sensors['col_gd_rte2'].positive:
 			obj['RTE2'].applyMovement([0,0, -0.01], True)
-		elif obj['RTE2'].getDistanceTo(obj['chassi']) <= 1.55:
+		elif ds_eke <= 1.5:
 			obj['RTE2'].applyMovement([0,0,0.01], True)  
 			
 		if cont.sensors['col_gd_rfe'].positive:
 			obj['RFE'].applyMovement([0,0,-0.01], True)
-		elif obj['RFE'].getDistanceTo(obj['chassi']) <= 1.05:
+		elif ds_efe <= 1.5:
 			obj['RFE'].applyMovement([0,0,0.01], True)  
 
 		if cont.sensors['col_gd_rfd'].positive:
 			obj['RFD'].applyMovement([0,0, -0.01], True)   
-		elif obj['RFD'].getDistanceTo(obj['chassi']) <= 1.05:
+		elif ds_efd <= 1.5:
 			obj['RFD'].applyMovement([0,0,0.01], True)        
 
 	def engine_de_orientacao(self):        
@@ -162,14 +174,14 @@ class Truck():
 		obj['eixo2'].localPosition = (u4 + v4)/2
 		obj['eixo2'].localScale = [direcao4.length/2,0.05, 0.05]
 		obj['eixo2'].localOrientation = direcao4
-
-		obj['eixo_a'].localPosition = obj['dir'].localPosition
-		obj['eixo_a'].localOrientation = direcao1
-		obj['eixo_b'].localPosition = obj['mid'].localPosition
-		obj['eixo_b'].localOrientation = direcao2
-		obj['eixo_c'].localPosition = obj['eixo2'].localPosition
-		obj['eixo_c'].localOrientation = direcao4
-
+	
+		obj['loc_direcao'].localPosition = obj['dir'].localPosition
+		obj['loc_direcao'].localOrientation = direcao1
+		obj['loc_eixo1'].localPosition = obj['mid'].localPosition
+		obj['loc_eixo1'].localOrientation = direcao2
+		obj['loc_eixo2'].localPosition = obj['eixo2'].localPosition
+		obj['loc_eixo2'].localOrientation = direcao4
+	
 
 	def direcao(self):
 		vl_ang = [0, 0, 0]
