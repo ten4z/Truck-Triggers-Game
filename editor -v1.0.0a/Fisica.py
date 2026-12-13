@@ -67,24 +67,21 @@ class Truck():
 
 	def eixos_posicao(self):		
 		if cont.sensors['tap'].positive:
-			obj['RFD'].localPosition.x = obj['chassi'].localPosition.x + 0.65
-			obj['RFD'].localPosition.y = obj['chassi'].localPosition.y + 0.7
-			obj['RFD'].localPosition.z = obj['chassi'].localPosition.z 
-			obj['RFE'].localPosition.x = obj['chassi'].localPosition.x - 0.65
-			obj['RFE'].localPosition.y = obj['chassi'].localPosition.y + 0.7
-			obj['RFE'].localPosition.z = obj['chassi'].localPosition.z                         
-			obj['RTD'].localPosition.x = obj['chassi'].localPosition.x + 0.65
-			obj['RTD'].localPosition.y = obj['chassi'].localPosition.y - 0.65
-			obj['RTD'].localPosition.z = obj['chassi'].localPosition.z
-			obj['RTE'].localPosition.x = obj['chassi'].localPosition.x - 0.65
-			obj['RTE'].localPosition.y = obj['chassi'].localPosition.y - 0.65
-			obj['RTE'].localPosition.z = obj['chassi'].localPosition.z					
-			obj['RTD2'].localPosition.x = obj['chassi'].localPosition.x + 0.65
-			obj['RTD2'].localPosition.y = obj['chassi'].localPosition.y - 1.35
-			obj['RTD2'].localPosition.z = obj['chassi'].localPosition.z
-			obj['RTE2'].localPosition.x = obj['chassi'].localPosition.x - 0.65
-			obj['RTE2'].localPosition.y = obj['chassi'].localPosition.y - 1.35
-			obj['RTE2'].localPosition.z = obj['chassi'].localPosition.z
+
+			
+			
+
+			obj['loc_direcao'].localPosition.x = obj['chassi'].localPosition.x 
+			obj['loc_direcao'].localPosition.y = obj['chassi'].localPosition.y + 0.7
+			obj['loc_direcao'].localPosition.z = obj['chassi'].localPosition.z 
+				
+			obj['loc_eixo1'].localPosition.x = obj['chassi'].localPosition.x 
+			obj['loc_eixo1'].localPosition.y = obj['chassi'].localPosition.y - 0.65
+			obj['loc_eixo1'].localPosition.z = obj['chassi'].localPosition.z  	
+		
+			obj['loc_eixo2'].localPosition.x = obj['chassi'].localPosition.x 
+			obj['loc_eixo2'].localPosition.y = obj['chassi'].localPosition.y - 1.35
+			obj['loc_eixo2'].localPosition.z = obj['chassi'].localPosition.z  
 
 	def reposicionar_truck_vertical(self):
 		if keyboard.events[bge.events.F5KEY] == JUST_ACTIVATED:            
@@ -100,6 +97,11 @@ class Truck():
 		obj['loc_truck'].localPosition.z = obj['fisica_truck'].localPosition.z + 0.25
 
 		
+		obj['loc_direcao'].localOrientation = obj['chassi'].localOrientation
+		obj['loc_eixo1'].localOrientation = obj['chassi'].localOrientation
+		obj['loc_eixo2'].localOrientation = obj['chassi'].localOrientation
+
+		
 		ds_efd = ((obj['loc_direcao'].localPosition.z -  obj['RFD'].localPosition.z)**2)**0.5
 		ds_efe = ((obj['loc_direcao'].localPosition.z -  obj['RFE'].localPosition.z)**2)**0.5
 
@@ -110,36 +112,70 @@ class Truck():
 		ds_eke = ((obj['loc_eixo2'].localPosition.z -  obj['RTE2'].localPosition.z)**2)**0.5
 
 		
+		print("ds_efd: ", str(ds_efd))
+		print("ds_efe: ", str(ds_efe))
+		print("ds_etd: ", str(ds_etd))
+		print("ds_ete: ", str(ds_ete))
+		print("ds_ekd: ", str(ds_ekd))
+		print("ds_eke: ", str(ds_eke))
 		
-		if cont.sensors['col_gd_rtd'].positive:
-			obj['RTD'].applyMovement([0,0, -0.01], True)
-		elif ds_etd < 1.5:
-			obj['RTD'].applyMovement([0,0,0.01], True)  
-		
-		if cont.sensors['col_gd_rte'].positive:
-			obj['RTE'].applyMovement([0,0, -0.01], True)
-		elif ds_ete <= 1.5:
-			obj['RTE'].applyMovement([0,0,0.01], True)  
-					
-		if cont.sensors['col_gd_rtd2'].positive:
-			obj['RTD2'].applyMovement([0,0, -0.01], True)
-		elif ds_ekd <= 1.5:
-			obj['RTD2'].applyMovement([0,0,0.01], True)  			
-		
-		if cont.sensors['col_gd_rte2'].positive:
-			obj['RTE2'].applyMovement([0,0, -0.01], True)
-		elif ds_eke <= 1.5:
-			obj['RTE2'].applyMovement([0,0,0.01], True)  
-			
 		if cont.sensors['col_gd_rfe'].positive:
 			obj['RFE'].applyMovement([0,0,-0.01], True)
-		elif ds_efe <= 1.5:
-			obj['RFE'].applyMovement([0,0,0.01], True)  
+		elif ds_efe >= 0 and ds_efe <= 2.0:
+			obj['RFE'].applyMovement([0,0,0.01], True) 
+		else: 
+			 
+			obj['RFE'].localPosition.x = obj['loc_direcao'].localPosition.x 
+			obj['RFE'].localPosition.y = obj['loc_direcao'].localPosition.y 
+			obj['RFE'].localPosition.z = obj['loc_direcao'].localPosition.z + 0.5			
 
 		if cont.sensors['col_gd_rfd'].positive:
 			obj['RFD'].applyMovement([0,0, -0.01], True)   
-		elif ds_efd <= 1.5:
-			obj['RFD'].applyMovement([0,0,0.01], True)        
+		elif ds_efd >= 0 and ds_efd <= 2.0:
+			obj['RFD'].applyMovement([0,0,0.01], True) 
+		else:
+			obj['RFD'].localPosition.x = obj['loc_direcao'].localPosition.x 
+			obj['RFD'].localPosition.y = obj['loc_direcao'].localPosition.y 
+			obj['RFD'].localPosition.z = obj['loc_direcao'].localPosition.z + 0.5
+
+		if cont.sensors['col_gd_rtd'].positive:
+			obj['RTD'].applyMovement([0,0, -0.01], True)
+		elif ds_etd >= 0 and ds_etd <= 2.0:
+			obj['RTD'].applyMovement([0,0,0.01], True) 
+		else:
+			obj['RTD'].localPosition.x = obj['loc_eixo1'].localPosition.x 
+			obj['RTD'].localPosition.y = obj['loc_eixo1'].localPosition.y 
+			obj['RTD'].localPosition.z = obj['loc_eixo1'].localPosition.z + 0.5 
+		
+		
+		if cont.sensors['col_gd_rte'].positive:
+			obj['RTE'].applyMovement([0,0, -0.01], True)
+		elif ds_ete >= 0 and ds_ete <= 2.0:
+			obj['RTE'].applyMovement([0,0,0.01], True) 
+		else:
+			obj['RTE'].localPosition.x = obj['loc_eixo1'].localPosition.x 
+			obj['RTE'].localPosition.y = obj['loc_eixo1'].localPosition.y 
+			obj['RTE'].localPosition.z = obj['loc_eixo1'].localPosition.z + 0.5 
+					
+		if cont.sensors['col_gd_rtd2'].positive:
+			obj['RTD2'].applyMovement([0,0, -0.01], True)
+		elif ds_ekd >= 0 and ds_ekd <= 2.0:
+			obj['RTD2'].applyMovement([0,0,0.01], True) 
+		else:
+			obj['RTD2'].localPosition.x = obj['loc_eixo2'].localPosition.x 
+			obj['RTD2'].localPosition.y = obj['loc_eixo2'].localPosition.y 
+			obj['RTD2'].localPosition.z = obj['loc_eixo2'].localPosition.z  + 0.5 			
+		
+		if cont.sensors['col_gd_rte2'].positive:
+			obj['RTE2'].applyMovement([0,0, -0.01], True)
+		elif ds_eke >= 0 and ds_eke <= 2.0:
+			obj['RTE2'].applyMovement([0,0,0.01], True) 
+		else:
+			obj['RTE2'].localPosition.x = obj['loc_eixo2'].localPosition.x
+			obj['RTE2'].localPosition.y = obj['loc_eixo2'].localPosition.y
+			obj['RTE2'].localPosition.z = obj['loc_eixo2'].localPosition.z + 0.5  
+
+		 
 
 	def engine_de_orientacao(self):        
 		u1 = obj['RFE'].localPosition
